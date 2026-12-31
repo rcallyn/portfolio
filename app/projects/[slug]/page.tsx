@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Figure } from "@/components/Figure";
+import { KaraokeSwitch } from "@/components/KaraokeSwitch";
 import { Pipeline } from "@/components/Pipeline";
 import { getProject, projects } from "@/lib/projects";
 
@@ -55,6 +56,16 @@ export default async function ProjectPage({ params }: Props) {
             what happens in cycles 4 and 5.
           </p>
           <Pipeline />
+        </section>
+      )}
+      {slug === "audio-processor" && (
+        <section className="demo">
+          <h2>Flip the switch</h2>
+          <p>
+            The board has a real switch that does this. Turn it on to see how subtracting one channel
+            from the other removes the vocal. The signals here are simplified.
+          </p>
+          <KaraokeSwitch />
         </section>
       )}
       <div className="detail-body">

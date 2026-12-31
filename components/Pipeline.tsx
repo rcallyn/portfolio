@@ -1,11 +1,44 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { lastCycle, notes, occupant, program, stages } from "@/lib/pipeline";
 
+const CYCLE_MS = 2600;
+const cycles = Array.from({ length: lastCycle }, (_, i) => i + 1);
+
 export function Pipeline() {
+  const name = useId();
   const [cycle, setCycle] = useState(4);
+  const [playing, setPlaying] = useState(false);
+  const [paused, setPaused] = useState(false);
   const note = notes[cycle];
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setTimeout(() => {
+      if (cycle === lastCycle) setPlaying(false);
+      else setCycle(cycle + 1);
+    }, CYCLE_MS);
+    return () => clearTimeout(timer);
+  }, [playing, cycle]);
+
+  function togglePlay() {
+    if (playing) {
+      setPlaying(false);
+      setPaused(true);
+      return;
+    }
+    // Resume after a pause; otherwise run the whole sequence from the start.
+    if (!paused || cycle === lastCycle) setCycle(1);
+    setPaused(false);
+    setPlaying(true);
+  }
+
+  function pick(c: number) {
+    setPlaying(false);
+    setPaused(false);
+    setCycle(c);
+  }
 
   return (
     <div className="pipe" role="group" aria-label="Pipeline demo">
@@ -36,19 +69,34 @@ export function Pipeline() {
         {note.text}
       </p>
       <div className="pipe-controls">
-        <button type="button" onClick={() => setCycle((c) => c - 1)} disabled={cycle === 1}>
-          Back
+        <button type="button" className={`play ${playing ? "on" : ""}`} onClick={togglePlay}>
+          <span
+            className="play-fill"
+            style={{ transform: `scaleX(${playing ? cycle / lastCycle : 0})` }}
+            aria-hidden="true"
+          />
+          <span className="play-label">{playing ? "Pause" : paused ? "Resume" : "Play"}</span>
         </button>
-        <button
-          type="button"
-          className="primary"
-          onClick={() => setCycle((c) => (c === lastCycle ? 1 : c + 1))}
-        >
-          {cycle === lastCycle ? "Start over" : "Next cycle"}
-        </button>
-        <span className="pipe-count">
-          Cycle {cycle} of {lastCycle}
-        </span>
+        <fieldset className="pills">
+          <legend>Clock cycle</legend>
+          <span
+            className="pill"
+            style={{ transform: `translateX(${(cycle - 1) * 100}%)` }}
+            aria-hidden="true"
+          />
+          {cycles.map((c) => (
+            <label key={c}>
+              <input
+                type="radio"
+                name={name}
+                value={c}
+                checked={c === cycle}
+                onChange={() => pick(c)}
+              />
+              <span>{c}</span>
+            </label>
+          ))}
+        </fieldset>
       </div>
     </div>
   );

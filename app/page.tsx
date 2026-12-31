@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Figure } from "@/components/Figure";
+import { MagneticLink } from "@/components/MagneticLink";
 import { Pipeline } from "@/components/Pipeline";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
@@ -31,9 +32,9 @@ export default function Home() {
               make software I use every day.
             </p>
             <div className="hero-links">
-              <a className="btn" href="#projects">
+              <MagneticLink className="btn" href="#projects">
                 See projects
-              </a>
+              </MagneticLink>
               <a className="btn ghost" href={site.resume}>
                 Resume (PDF)
               </a>

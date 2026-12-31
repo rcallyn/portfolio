@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import Link from "next/link";
+import { ContactMenu } from "@/components/ContactMenu";
 import { site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/#projects">Projects</Link>
               <Link href="/#experience">Experience</Link>
               <a href={site.resume}>Resume</a>
+              <ContactMenu />
             </nav>
           </div>
         </header>
