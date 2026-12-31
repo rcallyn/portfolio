@@ -205,6 +205,10 @@ export const projects: Project[] = [
         heading: "My part",
         body: "I co-built the original Mac app with a teammate at the c0mpiled-15 hackathon, then took it to Windows on my own. I set the architecture, safety rules and product direction, and used Claude Code to implement, test and review the code.",
       },
+      {
+        heading: "What’s next",
+        body: "I plan to run Hormes on a local language model. That should make replies faster, cost less, and keep the work on your own computer.",
+      },
     ],
   },
   {
@@ -245,6 +249,10 @@ export const projects: Project[] = [
       {
         heading: "The lighting",
         body: "Remote-controlled LED strips and a reflective panel sit behind the cutouts, with a plexiglass sheet over the front to protect them.",
+      },
+      {
+        heading: "The hard part",
+        body: "Tolerances and material defects. Lumber and plywood aren’t perfectly straight or uniform, and every piece still had to fit.",
       },
     ],
   },

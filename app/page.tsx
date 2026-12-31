@@ -88,8 +88,9 @@ export default function Home() {
           <h2>Servo turret</h2>
           <p className="when">January 2024</p>
           <p>
-            A 3D-printed turret that rotates on its own under Arduino servo control. I printed and
-            assembled it from existing models and code.
+            I enjoy the video game Rust, and while playing it I looked at its turret and thought, “I
+            want to build one.” Mine is 3D-printed and hand-painted, and it rotates on its own under
+            Arduino servo control. I put it together from existing models and code.
           </p>
         </article>
       </section>
