@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav aria-label="Main">
               <Link href="/#projects">Projects</Link>
               <Link href="/#experience">Experience</Link>
-              <a href={site.resume}>Resume</a>
+              <Link href="/resume">Resume</Link>
               <ContactMenu />
             </nav>
           </div>
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <a href={site.github}>GitHub</a>
               </li>
               <li>
-                <a href={site.resume}>Resume (PDF)</a>
+                <Link href="/resume">Resume</Link>
               </li>
             </ul>
           </div>

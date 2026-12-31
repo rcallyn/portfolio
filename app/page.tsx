@@ -35,9 +35,9 @@ export default function Home() {
               <MagneticLink className="btn" href="#projects">
                 See projects
               </MagneticLink>
-              <a className="btn ghost" href={site.resume}>
-                Resume (PDF)
-              </a>
+              <Link className="btn ghost" href="/resume">
+                Resume
+              </Link>
             </div>
           </div>
           <Link href="/projects/audio-processor" className="hero-shot">

@@ -18,7 +18,7 @@ Then open http://localhost:3000.
 - Projects: `lib/projects.ts`, with images in `public/images`
 - Name, email and links: `lib/site.ts`
 - Experience, education and skills: `app/page.tsx`
-- Resume: replace `public/Russell-Allyn-Resume.pdf`
+- Resume: replace `public/Russell-Allyn-Resume.pdf`, then run `sh scripts/resume-image.sh` to redraw the picture on the resume page
 - Colors and layout: `app/globals.css`
 
 ## Deploy
