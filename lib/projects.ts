@@ -255,7 +255,7 @@ export const projects: Project[] = [
     title: "LED DJ booth",
     when: "Fall 2025",
     summary:
-      "A backlit booth I modeled in SolidWorks and built alone over two months, for about $700 in materials. It has been used every week since.",
+      "A backlit booth I modeled in SolidWorks and built alone for about $700 in materials. It went from idea to final coat of paint in two months, alongside a full course load, and has been used every week since.",
     tools: ["SolidWorks", "Woodworking", "LED lighting"],
     cover: {
       src: "/images/booth-front.jpg",
