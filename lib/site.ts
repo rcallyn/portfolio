@@ -8,4 +8,5 @@ export const site = {
     "Computer engineering student at Penn State. Analog circuits, a pipelined processor, and software in daily use.",
 };
 
-export const siteUrl = "https://rcallyn.dev";
+// rcallyn.dev redirects to www, so previews and search results use the final address.
+export const siteUrl = "https://www.rcallyn.dev";
