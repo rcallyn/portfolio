@@ -69,7 +69,7 @@ export default function Home() {
                   Read more
                 </Link>
                 {p.links?.map((l) => (
-                  <a key={l.href} href={l.href}>
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener">
                     {l.label}
                   </a>
                 ))}

@@ -41,7 +41,7 @@ export default async function ProjectPage({ params }: Props) {
       {p.links && (
         <p className="detail-links">
           {p.links.map((l) => (
-            <a key={l.href} className="btn" href={l.href}>
+            <a key={l.href} className="btn" href={l.href} target="_blank" rel="noopener">
               {l.label}
             </a>
           ))}
