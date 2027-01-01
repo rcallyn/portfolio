@@ -9,6 +9,7 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "./" },
   title: { default: `${site.name}, computer engineering`, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: {

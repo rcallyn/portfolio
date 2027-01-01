@@ -1,6 +1,6 @@
 # Portfolio
 
-Russell Allyn's portfolio site. Built with Next.js and TypeScript.
+Russell Allyn's portfolio site, live at https://rcallyn.dev. Built with Next.js and TypeScript.
 
 ## Run it locally
 

@@ -74,6 +74,17 @@ export default async function ProjectPage({ params }: Props) {
             <h2>{s.heading}</h2>
             <div>
               {s.body && <p>{s.body}</p>}
+              {s.stages && (
+                <ol className="stages">
+                  {s.stages.map((x) => (
+                    <li key={x.name}>
+                      <h3>{x.name}</h3>
+                      <p>{x.text}</p>
+                      <p className="quiet">{x.values}</p>
+                    </li>
+                  ))}
+                </ol>
+              )}
               {s.points && (
                 <ul>
                   {s.points.map((x) => (

@@ -18,7 +18,12 @@ export type Project = {
   links?: { label: string; href: string }[];
   cover: Shot;
   shots: Shot[];
-  sections: { heading: string; body?: string; points?: string[] }[];
+  sections: {
+    heading: string;
+    body?: string;
+    points?: string[];
+    stages?: { name: string; text: string; values: string }[];
+  }[];
 };
 
 export const projects: Project[] = [
@@ -52,26 +57,56 @@ export const projects: Project[] = [
         alt: "The full circuit wired on a breadboard with two LEDs lit",
         caption: "The breadboard prototype, where I tracked down and replaced the faulty op amps.",
       },
+      {
+        src: "/images/audio-treble.jpg",
+        width: 943,
+        height: 392,
+        alt: "Multisim tone control schematic beside an oscilloscope trace where the blue output is larger than the green input",
+        caption: "The tone control with the treble turned up, in simulation. Green is the input and blue is the boosted output.",
+      },
     ],
     sections: [
       {
         heading: "What it does",
-        body: "Audio from a phone or laptop comes in through a 3.5 mm jack and leaves through headphones or a speaker. In between it passes through five stages:",
-        points: [
-          "A switchable mixer that adds the left and right channels, or subtracts them to remove vocals",
-          "A Baxandall tone control with separate bass and treble knobs, each about 0.1x to 10x",
-          "A volume control",
-          "A four-LED level meter built from op-amp comparators",
-          "An attenuating output buffer that drives the headphones",
+        body: "Audio from a phone or laptop comes in through a 3.5 mm jack at about 0.5 to 1 V, passes through the circuit, and leaves through headphones or a speaker. It all runs from two 9V batteries. I’d been curious about how an EQ works, and this was an interesting way to find out.",
+      },
+      {
+        heading: "The five stages",
+        stages: [
+          {
+            name: "Mixer",
+            text: "One op amp does two jobs, chosen by a switch. It adds the left and right channels, or takes the difference between them to remove whatever they share.",
+            values: "Four equal 7.5 kΩ resistors, so neither channel is weighted more than the other",
+          },
+          {
+            name: "Tone control",
+            text: "A Baxandall circuit with separate bass and treble knobs. Resistors and capacitors in the feedback path make the gain depend on frequency, so each knob boosts or cuts its own end of the range.",
+            values: "About 0.1x to 10x. With 100 kΩ knobs that called for 11.1 kΩ resistors, and I simulated it with 12 kΩ",
+          },
+          {
+            name: "Volume",
+            text: "A potentiometer wired as a voltage divider, so the output slides smoothly from silent to full.",
+            values: "100 kΩ, 0 to 100%",
+          },
+          {
+            name: "Level meter",
+            text: "Four op amps compare the signal to four fixed voltages from a resistor ladder. As the music gets louder, the LEDs light in order.",
+            values: "Designed to switch at 0.25, 0.5, 1 and 1.5 V, with about 10 mA through each LED",
+          },
+          {
+            name: "Output buffer",
+            text: "An inverting op amp with a gain below one brings the signal back down to a safe level for headphones.",
+            values: "Designed for a gain of one fifth",
+          },
         ],
       },
       {
         heading: "How I built it",
-        body: "I simulated each stage in Multisim before wiring anything. The breadboard version didn't work the first time, so I probed pin voltages with a multimeter and oscilloscope until I found the bad op amps. Then I soldered the circuit onto the course's circuit board and tested it from input to output.",
+        body: "I worked out the component values by hand, then simulated every stage in Multisim before wiring anything. On the breadboard, some of the op amps turned out to be faulty, so I probed pin voltages with a multimeter and oscilloscope until I found the bad ones and replaced them. Then I soldered the circuit onto the course’s circuit board and tested it from input to output.",
       },
       {
         heading: "Context",
-        body: "A solo project for Circuits and Devices at Penn State.",
+        body: "A solo project for Circuits and Devices at Penn State, finished in May 2026.",
       },
     ],
   },
@@ -111,6 +146,10 @@ export const projects: Project[] = [
       {
         heading: "How I checked it",
         body: "I ran a sequence of instructions that all depend on each other and traced it cycle by cycle in Vivado, confirming each forward and each final register value. It has been verified in simulation, not yet on an FPGA.",
+      },
+      {
+        heading: "Why there’s no code here",
+        body: "I can’t share the Verilog for academic integrity reasons, because it was coursework. The schematic, waveform and demo on this page show how it works.",
       },
       {
         heading: "Context",
